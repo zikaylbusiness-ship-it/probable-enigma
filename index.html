@@ -2,305 +2,511 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Yam Venturina — Order Form</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 <style>
+/* ═══════════════════════════════════════
+   ROOT & RESET
+═══════════════════════════════════════ */
 :root {
-  --bg: #faf9f7;
-  --surface: #ffffff;
-  --border: #e8e4df;
-  --text: #1a1714;
-  --muted: #7a7470;
-  --accent: #c8473a;
-  --accent-light: #fdf2f1;
-  --accent-dark: #a03029;
-  --green: #1a472a;
-  --green-light: #f0f7f4;
-  --green-mid: #2d6a4f;
-  --radius: 12px;
-  --shadow: 0 2px 16px rgba(0,0,0,0.07);
+  --g900: #0a1f0f;
+  --g800: #122b18;
+  --g700: #1a3d22;
+  --g600: #1e4d29;
+  --g500: #246b35;
+  --g400: #3a8a4f;
+  --g300: #6ab87e;
+  --g200: #a8d8b5;
+  --g100: #d4edd9;
+  --g50:  #edf7ef;
+  --white: #ffffff;
+  --black: #050d07;
+  --glass-bg: rgba(255,255,255,0.12);
+  --glass-bg-strong: rgba(255,255,255,0.22);
+  --glass-border: rgba(255,255,255,0.25);
+  --glass-shadow: 0 8px 32px rgba(0,0,0,0.18);
+  --glass-inner: inset 0 1px 0 rgba(255,255,255,0.3);
+  --blur: blur(20px);
+  --blur-light: blur(12px);
+  --radius-xl: 24px;
+  --radius-lg: 18px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+  --radius-pill: 99px;
+  --font: 'Outfit', sans-serif;
+  --font-display: 'Cormorant Garamond', serif;
 }
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; -webkit-font-smoothing: antialiased; }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font);
+  background: var(--g800);
+  color: var(--white);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
 
-/* ── HEADER ── */
+/* ═══════════════════════════════════════
+   ANIMATED BACKGROUND
+═══════════════════════════════════════ */
+.bg-layer {
+  position: fixed; inset: 0; z-index: 0;
+  background: linear-gradient(135deg, var(--g900) 0%, var(--g800) 40%, var(--g700) 70%, var(--g600) 100%);
+  overflow: hidden;
+}
+.bg-orb {
+  position: absolute; border-radius: 50%;
+  filter: blur(60px); opacity: 0.35;
+  animation: float 12s ease-in-out infinite;
+}
+.bg-orb-1 { width: 380px; height: 380px; background: var(--g400); top: -100px; right: -80px; animation-delay: 0s; }
+.bg-orb-2 { width: 280px; height: 280px; background: var(--g300); bottom: 10%; left: -60px; animation-delay: -4s; }
+.bg-orb-3 { width: 200px; height: 200px; background: var(--g500); top: 40%; right: 10%; animation-delay: -8s; }
+@keyframes float {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-30px) scale(1.05); }
+}
+
+/* ═══════════════════════════════════════
+   MAIN WRAPPER
+═══════════════════════════════════════ */
+#mainApp { position: relative; z-index: 1; max-width: 480px; margin: 0 auto; min-height: 100vh; }
+#mainApp.hidden { display: none; }
+
+/* ═══════════════════════════════════════
+   HEADER
+═══════════════════════════════════════ */
 .site-header {
-  background: var(--green);
-  padding: 14px 1.25rem;
   position: sticky; top: 0; z-index: 100;
+  padding: 14px 18px;
+  background: rgba(10,31,15,0.7);
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+  border-bottom: 1px solid var(--glass-border);
   display: flex; justify-content: space-between; align-items: center;
 }
-.header-left h1 { font-family: 'Playfair Display', serif; font-size: 17px; color: #fff; }
-.header-left p { font-size: 11px; color: #9fcfb0; margin-top: 1px; }
-.cart-btn {
-  background: rgba(255,255,255,0.15);
-  color: white; border: 1px solid rgba(255,255,255,0.3);
-  border-radius: 99px; padding: 8px 14px; font-size: 13px;
-  font-family: 'DM Sans', sans-serif; font-weight: 500; cursor: pointer;
-  display: flex; align-items: center; gap: 6px; transition: background .15s;
+.header-left h1 {
+  font-family: var(--font-display); font-size: 20px; font-weight: 600;
+  color: var(--white); letter-spacing: 0.3px; line-height: 1.2;
 }
-.cart-btn:hover { background: rgba(255,255,255,0.25); }
+.header-left p { font-size: 11px; color: var(--g200); margin-top: 1px; font-weight: 300; letter-spacing: 0.5px; }
+.cart-btn {
+  background: var(--glass-bg-strong);
+  backdrop-filter: var(--blur-light);
+  -webkit-backdrop-filter: var(--blur-light);
+  color: var(--white); border: 1px solid var(--glass-border);
+  border-radius: var(--radius-pill); padding: 9px 16px; font-size: 13px;
+  font-family: var(--font); font-weight: 500; cursor: pointer;
+  display: flex; align-items: center; gap: 7px;
+  box-shadow: var(--glass-inner);
+  transition: background .2s, transform .1s;
+}
+.cart-btn:active { transform: scale(0.97); }
+.cart-btn:hover { background: rgba(255,255,255,0.3); }
 .cart-count {
-  background: var(--accent); color: white; border-radius: 50%;
-  width: 18px; height: 18px; display: flex; align-items: center;
-  justify-content: center; font-size: 10px; font-weight: 600;
+  background: var(--g400); color: var(--white); border-radius: 50%;
+  width: 19px; height: 19px; display: flex; align-items: center;
+  justify-content: center; font-size: 10px; font-weight: 700;
 }
 
-/* ── CATEGORY TABS ── */
-.cat-tabs { display: flex; background: var(--surface); border-bottom: 1px solid var(--border); overflow-x: auto; scrollbar-width: none; }
+/* ═══════════════════════════════════════
+   CATEGORY TABS
+═══════════════════════════════════════ */
+.cat-tabs {
+  display: flex;
+  background: rgba(10,31,15,0.5);
+  backdrop-filter: var(--blur-light);
+  -webkit-backdrop-filter: var(--blur-light);
+  border-bottom: 1px solid var(--glass-border);
+  overflow-x: auto; scrollbar-width: none;
+  position: sticky; top: 65px; z-index: 99;
+}
 .cat-tabs::-webkit-scrollbar { display: none; }
 .cat-tab {
-  padding: 12px 16px; font-size: 13px; font-weight: 500; color: var(--muted);
+  padding: 13px 20px; font-size: 13px; font-weight: 500; color: var(--g200);
   border-bottom: 2px solid transparent; white-space: nowrap; cursor: pointer;
   transition: all .2s; border-top: none; border-left: none; border-right: none;
-  background: none; font-family: 'DM Sans', sans-serif;
+  background: none; font-family: var(--font); letter-spacing: 0.2px;
 }
-.cat-tab.active { color: var(--green); border-bottom-color: var(--green); }
+.cat-tab.active { color: var(--white); border-bottom-color: var(--g300); }
 
-/* ── MAIN CONTENT ── */
-.main { padding: 1rem; max-width: 480px; margin: 0 auto; padding-bottom: 6rem; }
-.franchise-section { margin-bottom: 1.5rem; display: none; }
+/* ═══════════════════════════════════════
+   MAIN PRODUCT LIST
+═══════════════════════════════════════ */
+.main { padding: 16px; padding-bottom: 100px; }
+.franchise-section { margin-bottom: 24px; display: none; }
 .franchise-section.active { display: block; }
 .franchise-label {
-  font-size: 10px; font-weight: 600; letter-spacing: 0.1em;
-  text-transform: uppercase; color: var(--muted);
-  margin-bottom: 8px; padding-bottom: 6px;
-  border-bottom: 1px solid var(--border);
-  display: flex; align-items: center; gap: 6px;
+  font-size: 10px; font-weight: 600; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--g200);
+  margin-bottom: 10px; padding: 0 4px;
+  display: flex; align-items: center; gap: 8px;
 }
-.franchise-label::before { content: ''; display: block; width: 3px; height: 14px; background: var(--green); border-radius: 2px; }
+.franchise-label::after {
+  content: ''; flex: 1; height: 1px;
+  background: linear-gradient(90deg, var(--glass-border), transparent);
+}
 
-/* ── PRODUCT CARD ── */
+/* ── Product Card ── */
 .product-card {
-  background: var(--surface); border: 1px solid var(--border);
-  border-radius: var(--radius); padding: 12px 14px; margin-bottom: 8px;
+  background: var(--glass-bg);
+  backdrop-filter: var(--blur-light);
+  -webkit-backdrop-filter: var(--blur-light);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg); padding: 14px 16px; margin-bottom: 8px;
   display: flex; align-items: center; gap: 12px;
-  transition: border-color .15s, box-shadow .15s;
+  box-shadow: var(--glass-shadow), var(--glass-inner);
+  transition: background .2s, transform .1s;
 }
-.product-card:hover { border-color: #c8c0b8; box-shadow: var(--shadow); }
+.product-card:hover { background: var(--glass-bg-strong); }
+.product-card:active { transform: scale(0.99); }
 .product-info { flex: 1; min-width: 0; }
-.product-name { font-size: 13px; font-weight: 500; margin-bottom: 2px; line-height: 1.35; }
-.product-pack { font-size: 11px; color: var(--muted); }
-.product-price { font-size: 13px; font-weight: 600; color: var(--accent); white-space: nowrap; margin-right: 4px; }
-.qty-control { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.product-name { font-size: 13px; font-weight: 500; line-height: 1.35; color: var(--white); }
+.product-pack { font-size: 11px; color: var(--g200); margin-top: 2px; }
+.product-price { font-size: 13px; font-weight: 600; color: var(--g300); white-space: nowrap; margin-right: 4px; }
+.qty-control { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
 .qty-btn {
-  width: 28px; height: 28px; border-radius: 50%;
-  border: 1px solid var(--border); background: var(--bg);
-  cursor: pointer; font-size: 16px; display: flex; align-items: center;
-  justify-content: center; color: var(--text); transition: all .15s; line-height: 1;
+  width: 30px; height: 30px; border-radius: 50%;
+  border: 1px solid var(--glass-border); background: var(--glass-bg);
+  cursor: pointer; font-size: 18px; display: flex; align-items: center;
+  justify-content: center; color: var(--white); transition: all .15s; line-height: 1;
+  backdrop-filter: var(--blur-light); -webkit-backdrop-filter: var(--blur-light);
 }
-.qty-btn:hover { background: var(--green); color: white; border-color: var(--green); }
-.qty-display { font-size: 14px; font-weight: 600; min-width: 20px; text-align: center; }
+.qty-btn:hover { background: var(--g500); border-color: var(--g300); }
+.qty-btn:active { transform: scale(0.92); }
+.qty-display { font-size: 14px; font-weight: 700; min-width: 22px; text-align: center; color: var(--white); }
 
-/* ── CART DRAWER ── */
-.overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 200; display: none; }
+/* ═══════════════════════════════════════
+   CART DRAWER
+═══════════════════════════════════════ */
+.overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 200; display: none; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
 .overlay.open { display: block; }
 .cart-drawer {
   position: fixed; bottom: 0; left: 0; right: 0; max-width: 480px; margin: 0 auto;
-  background: var(--surface); border-radius: 22px 22px 0 0;
-  z-index: 300; max-height: 92vh; display: flex; flex-direction: column;
-  transform: translateY(100%); transition: transform .3s cubic-bezier(.4,0,.2,1);
-  box-shadow: 0 -4px 30px rgba(0,0,0,0.12);
+  background: rgba(14,35,18,0.88);
+  backdrop-filter: blur(40px); -webkit-backdrop-filter: blur(40px);
+  border: 1px solid var(--glass-border);
+  border-radius: 28px 28px 0 0;
+  z-index: 300; max-height: 94vh; display: flex; flex-direction: column;
+  transform: translateY(100%); transition: transform .35s cubic-bezier(.32,.72,0,1);
+  box-shadow: 0 -8px 48px rgba(0,0,0,0.35);
 }
 .cart-drawer.open { transform: translateY(0); }
-.drawer-handle { width: 36px; height: 4px; background: var(--border); border-radius: 2px; margin: 12px auto 0; flex-shrink: 0; }
-.drawer-header { padding: 12px 1.25rem 1rem; border-bottom: 1px solid var(--border); flex-shrink: 0; }
-.drawer-header h2 { font-family: 'Playfair Display', serif; font-size: 18px; }
-.drawer-header p { font-size: 12px; color: var(--muted); margin-top: 2px; }
-.drawer-body { overflow-y: auto; flex: 1; }
-.cart-items-section { padding: 1rem 1.25rem; border-bottom: 1px solid var(--border); }
-.cart-item { display: flex; justify-content: space-between; align-items: flex-start; padding: 8px 0; border-bottom: 1px solid var(--border); gap: 8px; }
-.cart-item:last-child { border-bottom: none; }
-.ci-name { font-size: 13px; font-weight: 500; line-height: 1.3; }
-.ci-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
-.ci-remove { font-size: 11px; color: var(--muted); cursor: pointer; text-decoration: underline; margin-top: 3px; display: inline-block; }
-.ci-price { font-size: 13px; font-weight: 600; color: var(--accent); white-space: nowrap; }
-.empty-cart { text-align: center; padding: 2.5rem 1rem; color: var(--muted); font-size: 14px; }
-.empty-cart-icon { font-size: 32px; margin-bottom: 8px; }
+.drawer-handle { width: 40px; height: 5px; background: var(--glass-border); border-radius: 3px; margin: 14px auto 0; flex-shrink: 0; }
+.drawer-header { padding: 14px 20px 16px; border-bottom: 1px solid var(--glass-border); flex-shrink: 0; }
+.drawer-header h2 { font-family: var(--font-display); font-size: 22px; font-weight: 600; color: var(--white); }
+.drawer-header p { font-size: 12px; color: var(--g200); margin-top: 3px; font-weight: 300; }
+.drawer-body { overflow-y: auto; flex: 1; -webkit-overflow-scrolling: touch; }
+.drawer-body::-webkit-scrollbar { display: none; }
 
-/* ── CHECKOUT FORM ── */
-.checkout-form { padding: 1.25rem; }
+/* ── Cart Items ── */
+.cart-items-section { padding: 16px 20px; border-bottom: 1px solid var(--glass-border); }
+.cart-item { display: flex; justify-content: space-between; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.08); gap: 10px; }
+.cart-item:last-of-type { border-bottom: none; }
+.ci-name { font-size: 13px; font-weight: 500; color: var(--white); line-height: 1.3; }
+.ci-sub { font-size: 11px; color: var(--g200); margin-top: 2px; }
+.ci-remove { font-size: 11px; color: var(--g300); cursor: pointer; margin-top: 4px; display: inline-block; background: none; border: none; font-family: var(--font); padding: 0; }
+.ci-price { font-size: 13px; font-weight: 600; color: var(--g300); white-space: nowrap; }
+.empty-cart { text-align: center; padding: 3rem 1rem; color: var(--g200); }
+.empty-cart-icon { font-size: 36px; margin-bottom: 10px; opacity: 0.6; }
+.empty-cart p { font-size: 14px; line-height: 1.5; }
+.subtotal-row {
+  display: flex; justify-content: space-between; padding: 12px 0 0;
+  font-size: 13px; font-weight: 600; border-top: 1px solid var(--glass-border); margin-top: 8px;
+  color: var(--white);
+}
+.subtotal-row span:last-child { color: var(--g300); }
+
+/* ═══════════════════════════════════════
+   CHECKOUT FORM
+═══════════════════════════════════════ */
+.checkout-form { padding: 20px; }
 .section-title {
-  font-size: 10px; font-weight: 600; letter-spacing: 0.1em;
-  text-transform: uppercase; color: var(--muted);
-  margin-bottom: 12px; margin-top: 18px;
-  padding-bottom: 6px; border-bottom: 1px solid var(--border);
+  font-size: 10px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--g200); margin-bottom: 14px; margin-top: 22px;
+  padding-bottom: 8px; border-bottom: 1px solid var(--glass-border);
+  display: flex; align-items: center; gap: 8px;
 }
 .section-title:first-child { margin-top: 0; }
-.form-group { margin-bottom: 10px; }
-.form-group label { display: block; font-size: 12px; font-weight: 500; margin-bottom: 5px; color: var(--muted); }
+.section-title::before { content: ''; width: 3px; height: 12px; background: var(--g300); border-radius: 2px; }
+.form-group { margin-bottom: 12px; }
+.form-group label {
+  display: block; font-size: 11px; font-weight: 500; margin-bottom: 6px;
+  color: var(--g200); letter-spacing: 0.3px;
+}
 .form-group input,
 .form-group select,
 .form-group textarea {
-  width: 100%; border: 1px solid var(--border); border-radius: 8px;
-  padding: 10px 12px; font-size: 14px; font-family: 'DM Sans', sans-serif;
-  background: var(--bg); color: var(--text); outline: none; transition: border-color .15s;
+  width: 100%;
+  background: var(--glass-bg);
+  backdrop-filter: var(--blur-light); -webkit-backdrop-filter: var(--blur-light);
+  border: 1px solid var(--glass-border); border-radius: var(--radius-md);
+  padding: 12px 14px; font-size: 14px; font-family: var(--font);
+  color: var(--white); outline: none; transition: border-color .2s, background .2s;
+  -webkit-appearance: none; appearance: none;
 }
+.form-group select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236ab87e' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 36px; }
+.form-group input::placeholder,
+.form-group textarea::placeholder { color: rgba(255,255,255,0.3); }
 .form-group input:focus,
 .form-group select:focus,
-.form-group textarea:focus { border-color: var(--green); background: var(--surface); }
-.form-group textarea { resize: vertical; min-height: 72px; }
-.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.optional-tag { font-size: 10px; color: var(--muted); font-weight: 400; margin-left: 4px; }
+.form-group textarea:focus { border-color: var(--g300); background: rgba(255,255,255,0.18); }
+.form-group textarea { resize: vertical; min-height: 76px; }
+.form-group option { background: var(--g800); color: var(--white); }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.optional-tag { font-size: 10px; color: var(--g300); font-weight: 400; margin-left: 4px; }
 
-/* ── DELIVERY METHOD ── */
-.method-pills { display: flex; gap: 8px; margin-top: 4px; }
+/* ── Method Pills ── */
+.method-pills { display: flex; gap: 10px; margin-top: 4px; }
 .method-pill {
-  flex: 1; padding: 10px 8px; border: 1px solid var(--border); border-radius: 10px;
+  flex: 1; padding: 12px 8px; border: 1px solid var(--glass-border); border-radius: var(--radius-md);
   font-size: 13px; font-weight: 500; text-align: center; cursor: pointer;
-  background: var(--bg); transition: all .15s; font-family: 'DM Sans', sans-serif;
-  color: var(--text);
+  background: var(--glass-bg); transition: all .2s; font-family: var(--font);
+  color: var(--g200); backdrop-filter: var(--blur-light); -webkit-backdrop-filter: var(--blur-light);
 }
-.method-pill.selected { background: var(--green-light); border-color: var(--green); color: var(--green); }
+.method-pill.selected { background: rgba(106,184,126,0.2); border-color: var(--g300); color: var(--white); box-shadow: 0 0 0 1px var(--g400) inset; }
 
-/* ── PAYMENT METHOD ── */
-.pay-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
-.pay-pill {
-  padding: 7px 13px; border: 1px solid var(--border); border-radius: 99px;
-  font-size: 12px; font-weight: 500; cursor: pointer; background: var(--bg);
-  transition: all .15s; font-family: 'DM Sans', sans-serif; color: var(--text);
+/* ── Pickup location note ── */
+.pickup-location-note {
+  background: rgba(106,184,126,0.12);
+  border: 1px solid rgba(106,184,126,0.3);
+  border-radius: var(--radius-md); padding: 14px 16px; margin-top: 4px;
+  display: flex; align-items: flex-start; gap: 10px;
 }
-.pay-pill.selected { background: var(--accent-light); border-color: var(--accent); color: var(--accent); }
+.pickup-location-note .pin-icon { font-size: 18px; margin-top: 1px; flex-shrink: 0; }
+.pickup-location-note .pln-label { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--g300); margin-bottom: 3px; }
+.pickup-location-note .pln-value { font-size: 14px; font-weight: 500; color: var(--white); }
+
+/* ── Pay Pills ── */
+.pay-pills { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 4px; }
+.pay-pill {
+  padding: 8px 14px; border: 1px solid var(--glass-border); border-radius: var(--radius-pill);
+  font-size: 12px; font-weight: 500; cursor: pointer; background: var(--glass-bg);
+  transition: all .2s; font-family: var(--font); color: var(--g200);
+  backdrop-filter: var(--blur-light); -webkit-backdrop-filter: var(--blur-light);
+}
+.pay-pill.selected { background: rgba(106,184,126,0.2); border-color: var(--g300); color: var(--white); }
+
+/* ── Payment info box ── */
 .payment-info-box {
-  background: var(--accent-light); border: 1px solid #f0c4c0;
-  border-radius: 10px; padding: 12px; margin-top: 10px; display: none;
+  background: rgba(106,184,126,0.1);
+  border: 1px solid rgba(106,184,126,0.3);
+  border-radius: var(--radius-md); padding: 14px; margin-top: 10px; display: none;
 }
 .payment-info-box.show { display: block; }
-.pay-acct { font-size: 13px; font-weight: 600; color: var(--accent); margin-bottom: 4px; }
-.pay-detail { font-size: 12px; color: var(--muted); line-height: 1.6; }
+.pay-acct { font-size: 13px; font-weight: 600; color: var(--g300); margin-bottom: 5px; }
+.pay-detail { font-size: 12px; color: var(--g200); line-height: 1.7; }
 
-/* ── ORDER NOTE ── */
+/* ── Shipping box ── */
+.shipping-box {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md); padding: 14px 16px; margin-top: 14px;
+}
+.shipping-row { display: flex; justify-content: space-between; align-items: center; padding: 5px 0; font-size: 13px; }
+.shipping-row .label { color: var(--g200); }
+.shipping-row .value { font-weight: 600; color: var(--white); }
+.shipping-divider { height: 1px; background: var(--glass-border); margin: 8px 0; }
+.total-row { display: flex; justify-content: space-between; align-items: flex-start; padding-top: 4px; }
+.total-row .t-label { font-size: 14px; font-weight: 600; color: var(--white); }
+.total-row .t-value { font-size: 16px; font-weight: 700; color: var(--g300); text-align: right; }
+.total-disclaimer { font-size: 10px; color: var(--g200); margin-top: 6px; line-height: 1.5; font-style: italic; }
+
+/* ── Order note ── */
 .order-note {
-  background: var(--green-light); border: 1px solid #a8d5be;
-  border-radius: 8px; padding: 10px 12px; font-size: 12px; color: #1a4a35;
-  line-height: 1.6; margin: 10px 0;
+  background: rgba(106,184,126,0.1);
+  border: 1px solid rgba(106,184,126,0.25);
+  border-radius: var(--radius-md); padding: 12px 14px; font-size: 12px;
+  color: var(--g200); line-height: 1.6; margin: 14px 0;
 }
 
-/* ── CONFIRM ── */
-.check-row { display: flex; gap: 10px; align-items: flex-start; margin: 12px 0; }
-.check-row input { width: 16px; height: 16px; margin-top: 2px; flex-shrink: 0; accent-color: var(--green); }
-.check-row span { font-size: 13px; line-height: 1.4; color: var(--muted); }
+/* ── Confirm ── */
+.check-row { display: flex; gap: 12px; align-items: flex-start; margin: 14px 0; }
+.check-row input { width: 18px; height: 18px; margin-top: 1px; flex-shrink: 0; accent-color: var(--g400); cursor: pointer; }
+.check-row span { font-size: 12px; line-height: 1.5; color: var(--g200); }
 
-/* ── SUBMIT ── */
+/* ── Submit Button ── */
 .submit-btn {
-  width: 100%; padding: 15px; background: var(--green); color: white;
-  border: none; border-radius: 12px; font-size: 15px; font-weight: 600;
-  cursor: pointer; font-family: 'DM Sans', sans-serif; margin-top: 4px;
-  transition: background .15s, transform .1s;
+  width: 100%; padding: 16px; font-size: 15px; font-weight: 600;
+  font-family: var(--font); cursor: pointer; border: none; border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, var(--g500) 0%, var(--g400) 100%);
+  color: var(--white); letter-spacing: 0.3px;
+  box-shadow: 0 4px 20px rgba(58,138,79,0.4), var(--glass-inner);
+  transition: all .2s; margin-top: 4px;
 }
-.submit-btn:hover { background: var(--green-mid); }
-.submit-btn:active { transform: scale(0.99); }
+.submit-btn:hover { box-shadow: 0 6px 28px rgba(58,138,79,0.55); transform: translateY(-1px); }
+.submit-btn:active { transform: scale(0.99) translateY(0); }
 
-/* ── SUCCESS SCREEN ── */
-#successScreen { display: none; }
-#successScreen.show { display: block; }
-.success-wrap { padding: 1.5rem 1.25rem; }
-.success-top { text-align: center; margin-bottom: 1.25rem; }
-.success-icon { width: 60px; height: 60px; background: var(--green-light); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 12px; font-size: 26px; }
-.success-top h2 { font-family: 'Playfair Display', serif; font-size: 20px; margin-bottom: 6px; }
-.success-top p { font-size: 13px; color: var(--muted); line-height: 1.5; }
+/* ═══════════════════════════════════════
+   SUCCESS SCREEN
+═══════════════════════════════════════ */
+.success-wrap { padding: 20px; }
+.success-top { text-align: center; margin-bottom: 20px; }
+.success-icon {
+  width: 66px; height: 66px;
+  background: linear-gradient(135deg, var(--g500), var(--g400));
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 14px; font-size: 28px;
+  box-shadow: 0 4px 24px rgba(58,138,79,0.45);
+}
+.success-top h2 { font-family: var(--font-display); font-size: 24px; font-weight: 600; color: var(--white); margin-bottom: 8px; }
+.success-top p { font-size: 13px; color: var(--g200); line-height: 1.6; }
 .order-summary-box {
-  background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
-  padding: 14px; margin-bottom: 14px; font-size: 13px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-xl); padding: 16px; margin-bottom: 16px;
+  backdrop-filter: var(--blur-light); -webkit-backdrop-filter: var(--blur-light);
 }
-.os-title { font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: 10px; }
-.os-row { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px solid var(--border); }
+.os-title {
+  font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em;
+  color: var(--g300); margin-bottom: 12px; display: flex; align-items: center; gap: 6px;
+}
+.os-row { display: flex; justify-content: space-between; align-items: flex-start; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.07); }
 .os-row:last-child { border-bottom: none; }
-.os-label { color: var(--muted); font-size: 12px; }
-.os-value { font-size: 12px; font-weight: 500; text-align: right; max-width: 60%; }
-.os-items { padding: 6px 0; }
-.os-item-row { font-size: 12px; padding: 2px 0; display: flex; justify-content: space-between; }
-.os-item-row span { color: var(--muted); }
-.send-section { margin-bottom: 12px; }
-.send-title { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 8px; }
-.send-btn {
-  width: 100%; padding: 12px; border-radius: 10px; border: none;
-  font-size: 14px; font-weight: 600; cursor: pointer;
-  font-family: 'DM Sans', sans-serif; margin-bottom: 8px; transition: opacity .15s;
-  display: flex; align-items: center; justify-content: center; gap: 8px;
+.os-label { font-size: 12px; color: var(--g200); flex-shrink: 0; margin-right: 12px; }
+.os-value { font-size: 12px; font-weight: 500; color: var(--white); text-align: right; max-width: 65%; }
+.os-item-row { font-size: 12px; padding: 2px 0; display: flex; justify-content: space-between; color: var(--g200); }
+.os-item-row b { color: var(--white); font-weight: 500; }
+.os-total-row { display: flex; justify-content: space-between; padding: 8px 0 0; border-top: 1px solid var(--glass-border); margin-top: 6px; }
+.os-total-label { font-size: 13px; font-weight: 600; color: var(--white); }
+.os-total-value { font-size: 15px; font-weight: 700; color: var(--g300); }
+
+/* ── Send Buttons ── */
+.send-section { margin-bottom: 14px; }
+.send-title {
+  font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em;
+  color: var(--g200); margin-bottom: 10px;
 }
-.send-btn:hover { opacity: 0.9; }
-.send-btn.copy { background: var(--surface); border: 1px solid var(--border); color: var(--text); }
-.send-btn.messenger { background: #0084ff; color: white; }
-.send-btn.viber { background: #7360f2; color: white; }
-.send-btn.sms { background: var(--green); color: white; }
+.send-btn {
+  width: 100%; padding: 14px; border-radius: var(--radius-md); border: none;
+  font-size: 14px; font-weight: 600; cursor: pointer; font-family: var(--font);
+  margin-bottom: 9px; transition: all .2s; display: flex;
+  align-items: center; justify-content: center; gap: 8px; letter-spacing: 0.2px;
+}
+.send-btn:active { transform: scale(0.98); }
+.send-btn.copy {
+  background: var(--glass-bg-strong); border: 1px solid var(--glass-border);
+  color: var(--white); backdrop-filter: var(--blur-light); -webkit-backdrop-filter: var(--blur-light);
+}
+.send-btn.copy:hover { background: rgba(255,255,255,0.28); }
+.send-btn.messenger {
+  background: linear-gradient(135deg, #006aff, #0095ff);
+  color: white; box-shadow: 0 4px 16px rgba(0,106,255,0.35);
+}
+.send-btn.whatsapp {
+  background: linear-gradient(135deg, #128c3f, #25d366);
+  color: white; box-shadow: 0 4px 16px rgba(37,211,102,0.3);
+}
+.send-btn.sms {
+  background: linear-gradient(135deg, var(--g700), var(--g500));
+  color: white; border: 1px solid var(--glass-border);
+  box-shadow: 0 4px 16px rgba(36,107,53,0.35);
+}
 .new-order-btn {
-  width: 100%; padding: 12px; border-radius: 10px;
-  border: 1px solid var(--border); background: var(--surface);
-  font-size: 14px; font-weight: 500; cursor: pointer;
-  font-family: 'DM Sans', sans-serif; color: var(--muted);
-  margin-top: 4px;
+  width: 100%; padding: 13px; border-radius: var(--radius-md);
+  border: 1px solid var(--glass-border); background: var(--glass-bg);
+  font-size: 13px; font-weight: 500; cursor: pointer;
+  font-family: var(--font); color: var(--g200); margin-top: 4px;
+  backdrop-filter: var(--blur-light); -webkit-backdrop-filter: var(--blur-light);
 }
 
-/* ── ADMIN DASHBOARD (hidden) ── */
+/* ═══════════════════════════════════════
+   ADMIN PANEL
+═══════════════════════════════════════ */
 #adminPanel {
-  display: none; padding: 1.5rem 1rem; max-width: 480px; margin: 0 auto;
+  display: none; position: relative; z-index: 1;
+  padding: 20px 16px; max-width: 480px; margin: 0 auto; min-height: 100vh;
 }
 #adminPanel.show { display: block; }
-.admin-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
-.admin-header h2 { font-family: 'Playfair Display', serif; font-size: 20px; }
-.admin-close { font-size: 12px; color: var(--muted); cursor: pointer; text-decoration: underline; }
-.stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 1.25rem; }
-.stat-box { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
-.stat-box .s-label { font-size: 11px; color: var(--muted); margin-bottom: 4px; }
-.stat-box .s-val { font-size: 22px; font-weight: 600; }
-.stat-box .s-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+.admin-topbar {
+  position: sticky; top: 0; z-index: 10; margin: -20px -16px 20px;
+  padding: 16px 20px;
+  background: rgba(10,31,15,0.8);
+  backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
+  border-bottom: 1px solid var(--glass-border);
+  display: flex; justify-content: space-between; align-items: center;
+}
+.admin-topbar h2 { font-family: var(--font-display); font-size: 20px; color: var(--white); }
+.admin-close {
+  font-size: 12px; color: var(--g300); cursor: pointer; background: none; border: none;
+  font-family: var(--font); font-weight: 500; padding: 6px 12px;
+  border-radius: var(--radius-pill); background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+}
+.stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+.stat-box {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border); border-radius: var(--radius-lg); padding: 14px;
+  backdrop-filter: var(--blur-light); -webkit-backdrop-filter: var(--blur-light);
+}
+.stat-box .s-label { font-size: 10px; color: var(--g200); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 5px; }
+.stat-box .s-val { font-size: 24px; font-weight: 700; color: var(--white); }
+.stat-box .s-sub { font-size: 10px; color: var(--g300); margin-top: 2px; }
 .order-card {
-  background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
-  margin-bottom: 10px; overflow: hidden;
+  background: var(--glass-bg); border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg); margin-bottom: 10px; overflow: hidden;
+  backdrop-filter: var(--blur-light); -webkit-backdrop-filter: var(--blur-light);
 }
 .oc-head {
-  padding: 12px 14px; display: flex; justify-content: space-between;
-  align-items: flex-start; cursor: pointer; background: var(--surface);
-  transition: background .1s;
+  padding: 14px 16px; display: flex; justify-content: space-between;
+  align-items: flex-start; cursor: pointer; transition: background .15s;
 }
-.oc-head:hover { background: var(--bg); }
-.oc-name { font-size: 14px; font-weight: 600; }
-.oc-meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
+.oc-head:hover { background: var(--glass-bg-strong); }
+.oc-name { font-size: 14px; font-weight: 600; color: var(--white); }
+.oc-meta { font-size: 11px; color: var(--g200); margin-top: 3px; }
 .oc-badge {
-  font-size: 10px; font-weight: 600; padding: 3px 8px; border-radius: 99px;
-  flex-shrink: 0; margin-left: 8px;
+  font-size: 10px; font-weight: 600; padding: 4px 10px; border-radius: var(--radius-pill);
+  flex-shrink: 0; margin-left: 8px; letter-spacing: 0.06em;
 }
-.oc-badge.delivery { background: #e8f4ee; color: var(--green); }
-.oc-badge.pickup { background: #fdf2f1; color: var(--accent); }
-.oc-body { padding: 0 14px 12px; display: none; border-top: 1px solid var(--border); }
+.oc-badge.delivery { background: rgba(106,184,126,0.2); color: var(--g300); border: 1px solid rgba(106,184,126,0.3); }
+.oc-badge.pickup   { background: rgba(255,255,255,0.1); color: var(--g200); border: 1px solid var(--glass-border); }
+.oc-body { padding: 0 16px 14px; display: none; border-top: 1px solid var(--glass-border); }
 .oc-body.open { display: block; }
-.oc-section { margin-top: 10px; }
-.oc-section-title { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: 6px; }
-.oc-line { font-size: 12px; padding: 2px 0; display: flex; gap: 6px; }
-.oc-line b { color: var(--text); min-width: 80px; }
-.oc-line span { color: var(--muted); flex: 1; }
+.oc-section { margin-top: 12px; }
+.oc-section-title { font-size: 9px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--g300); margin-bottom: 7px; }
+.oc-line { font-size: 12px; padding: 3px 0; display: flex; gap: 10px; color: var(--g200); }
+.oc-line b { color: var(--white); min-width: 80px; font-weight: 500; }
 .oc-items-list { font-size: 12px; }
-.oc-item { padding: 3px 0; display: flex; justify-content: space-between; color: var(--muted); }
-.oc-item b { color: var(--text); }
+.oc-item { padding: 4px 0; display: flex; justify-content: space-between; color: var(--g200); border-bottom: 1px solid rgba(255,255,255,0.06); }
+.oc-item:last-child { border-bottom: none; }
+.oc-item b { color: var(--white); font-weight: 500; }
+.oc-totals { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--glass-border); font-size: 12px; }
+.oc-totals-row { display: flex; justify-content: space-between; padding: 2px 0; color: var(--g200); }
+.oc-totals-row.grand { font-weight: 700; font-size: 13px; color: var(--g300); margin-top: 4px; padding-top: 6px; border-top: 1px solid rgba(106,184,126,0.2); }
 .copy-order-btn {
-  margin-top: 10px; width: 100%; padding: 9px; border-radius: 8px;
-  border: 1px solid var(--border); background: var(--bg); font-size: 12px;
-  font-family: 'DM Sans', sans-serif; cursor: pointer; font-weight: 500;
-  color: var(--text); transition: background .1s;
+  margin-top: 12px; width: 100%; padding: 10px; border-radius: var(--radius-md);
+  border: 1px solid var(--glass-border); background: var(--glass-bg); font-size: 12px;
+  font-family: var(--font); cursor: pointer; font-weight: 500; color: var(--g200);
+  transition: background .15s;
 }
-.copy-order-btn:hover { background: var(--surface); }
-.empty-admin { text-align: center; padding: 2.5rem; color: var(--muted); font-size: 14px; }
+.copy-order-btn:hover { background: var(--glass-bg-strong); color: var(--white); }
+.empty-admin { text-align: center; padding: 3rem 1rem; color: var(--g200); font-size: 14px; }
+.admin-section-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--g200); margin-bottom: 10px; }
 
-/* ── ADMIN TRIGGER (hidden corner tap) ── */
+/* ── Admin Trigger ── */
 .admin-trigger {
-  position: fixed; bottom: 16px; right: 16px; width: 44px; height: 44px;
-  background: var(--surface); border: 1px solid var(--border); border-radius: 50%;
-  cursor: pointer; font-size: 18px; display: flex; align-items: center;
-  justify-content: center; z-index: 50; box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-  opacity: 0.3; transition: opacity .2s;
+  position: fixed; bottom: 20px; right: 20px; width: 44px; height: 44px;
+  background: var(--glass-bg); border: 1px solid var(--glass-border);
+  backdrop-filter: var(--blur-light); -webkit-backdrop-filter: var(--blur-light);
+  border-radius: 50%; cursor: pointer; font-size: 18px; display: flex;
+  align-items: center; justify-content: center; z-index: 50;
+  box-shadow: var(--glass-shadow); opacity: 0.25; transition: opacity .2s;
 }
 .admin-trigger:hover { opacity: 1; }
-
-/* ── MAIN APP / ADMIN TOGGLE ── */
-#mainApp { display: block; }
-#mainApp.hidden { display: none; }
 </style>
 </head>
 <body>
 
-<!-- ══════════════════ MAIN APP ══════════════════ -->
+<!-- Background -->
+<div class="bg-layer">
+  <div class="bg-orb bg-orb-1"></div>
+  <div class="bg-orb bg-orb-2"></div>
+  <div class="bg-orb bg-orb-3"></div>
+</div>
+
+<!-- ══════════════ MAIN APP ══════════════ -->
 <div id="mainApp">
   <header class="site-header">
     <div class="header-left">
@@ -311,43 +517,36 @@ body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--t
       🛒 Cart <span class="cart-count" id="cartCount">0</span>
     </button>
   </header>
-
   <div class="cat-tabs" id="catTabs"></div>
   <div class="main" id="mainContent"></div>
-
-  <!-- Overlay -->
   <div class="overlay" id="overlay" onclick="closeCart()"></div>
-
-  <!-- Cart Drawer -->
   <div class="cart-drawer" id="cartDrawer">
     <div class="drawer-handle"></div>
     <div class="drawer-header">
       <h2>Your Order</h2>
-      <p>Review items then fill in your details below</p>
+      <p>Review items and fill in your details</p>
     </div>
-    <div class="drawer-body" id="drawerBody">
-      <!-- cart items + form rendered here -->
-    </div>
+    <div class="drawer-body" id="drawerBody"></div>
   </div>
 </div>
 
-<!-- ══════════════════ ADMIN PANEL ══════════════════ -->
+<!-- ══════════════ ADMIN PANEL ══════════════ -->
 <div id="adminPanel">
-  <div class="admin-header">
-    <h2>Order Dashboard</h2>
-    <span class="admin-close" onclick="closeAdmin()">← Back to store</span>
+  <div class="admin-topbar">
+    <h2>📋 Order Dashboard</h2>
+    <button class="admin-close" onclick="closeAdmin()">← Back to store</button>
   </div>
   <div class="stats-grid" id="statsGrid"></div>
+  <div class="admin-section-label" id="adminOrderLabel"></div>
   <div id="adminOrderList"></div>
 </div>
 
-<!-- Admin trigger button (subtle) -->
 <button class="admin-trigger" onclick="openAdmin()" title="Admin">📋</button>
 
 <script>
-// ══════════════════════════════════════════════
+// ══════════════════════════════════════════
 // PRODUCT DATA
-// ══════════════════════════════════════════════
+// ══════════════════════════════════════════
 const catalog = {
   food: {
     label: 'Food',
@@ -385,10 +584,10 @@ const catalog = {
         {name:'SK Sulit Pack Mini Buns Ube',pack:'30 pcs/pack',price:95},
       ],
       'Noodle House': [
-        {name:'NH Pork Tray 20\'s w/ Chili Garlic',pack:'20 pcs/tray',price:195},
-        {name:'NH Beef Tray 20\'s w/ Chili Garlic',pack:'20 pcs/tray',price:195},
-        {name:'NH Pork Wonton Tray 20\'s',pack:'20 pcs/tray',price:220},
-        {name:'NH Dumpling Tray 20\'s',pack:'20 pcs/tray',price:220},
+        {name:"NH Pork Tray 20's w/ Chili Garlic",pack:'20 pcs/tray',price:195},
+        {name:"NH Beef Tray 20's w/ Chili Garlic",pack:'20 pcs/tray',price:195},
+        {name:"NH Pork Wonton Tray 20's",pack:'20 pcs/tray',price:220},
+        {name:"NH Dumpling Tray 20's",pack:'20 pcs/tray',price:220},
         {name:'NH Egg Noodles Pack',pack:'1 pack',price:316},
         {name:'NH Dumpling w/ Chili Garlic',pack:'25 pcs/pack',price:320},
         {name:'NH Pork Wonton w/ Chili Garlic',pack:'30 pcs/pack',price:335},
@@ -511,40 +710,56 @@ const catalog = {
   }
 };
 
-// ══════════════════════════════════════════════
+// ══════════════════════════════════════════
+// SHIPPING RATES
+// ══════════════════════════════════════════
+const shippingRates = {
+  luzon:    { label: 'Luzon', fee: 150 },
+  visayas:  { label: 'Visayas', fee: 180 },
+  mindanao: { label: 'Mindanao', fee: 200 },
+  pickup:   { label: 'Pickup — Paragon Plaza condo lobby', fee: 0 },
+};
+
+// ══════════════════════════════════════════
 // STATE
-// ══════════════════════════════════════════════
+// ══════════════════════════════════════════
 let cart = {};
 let activeTab = 'food';
 let selectedMethod = '';
+let selectedRegion = '';
 let selectedPayment = '';
-let orders = JSON.parse(localStorage.getItem('yam_orders') || '[]');
+let orders = [];
+try { orders = JSON.parse(localStorage.getItem('yam_orders') || '[]'); } catch(e) {}
 window._products = {};
 
-// ══════════════════════════════════════════════
+// ══════════════════════════════════════════
 // HELPERS
-// ══════════════════════════════════════════════
-function fmt(n) {
-  return '₱' + (n % 1 === 0 ? n.toLocaleString() : n.toFixed(2));
+// ══════════════════════════════════════════
+function fmt(n) { return '₱' + (n % 1 === 0 ? Number(n).toLocaleString() : Number(n).toFixed(2)); }
+function now() { return new Date().toLocaleString('en-PH',{month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit',hour12:true}); }
+function saveOrders() { try { localStorage.setItem('yam_orders', JSON.stringify(orders)); } catch(e) {} }
+function getSubtotal() { return Object.values(cart).reduce((s,i) => s + i.price * i.qty, 0); }
+function getShippingFee() {
+  if (!selectedRegion) return null;
+  return shippingRates[selectedRegion]?.fee ?? null;
 }
-function now() {
-  return new Date().toLocaleString('en-PH', {month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit',hour12:true});
-}
-function saveOrders() {
-  try { localStorage.setItem('yam_orders', JSON.stringify(orders)); } catch(e) {}
+function getTotal() {
+  const sub = getSubtotal();
+  const fee = getShippingFee();
+  return fee !== null ? sub + fee : sub;
 }
 
-// ══════════════════════════════════════════════
+// ══════════════════════════════════════════
 // BUILD CATALOG
-// ══════════════════════════════════════════════
+// ══════════════════════════════════════════
 function buildTabs() {
-  const tabsEl = document.getElementById('catTabs');
+  const el = document.getElementById('catTabs');
   Object.entries(catalog).forEach(([key, cat], i) => {
     const btn = document.createElement('button');
     btn.className = 'cat-tab' + (i === 0 ? ' active' : '');
     btn.textContent = cat.label;
     btn.onclick = () => switchTab(key, btn);
-    tabsEl.appendChild(btn);
+    el.appendChild(btn);
   });
 }
 
@@ -555,12 +770,12 @@ function buildProducts() {
     sec.className = 'franchise-section' + (catKey === activeTab ? ' active' : '');
     sec.id = 'cat-' + catKey;
     Object.entries(cat.franchises).forEach(([franchise, products]) => {
-      const label = document.createElement('div');
-      label.className = 'franchise-label';
-      label.textContent = franchise;
-      sec.appendChild(label);
+      const lbl = document.createElement('div');
+      lbl.className = 'franchise-label';
+      lbl.textContent = franchise;
+      sec.appendChild(lbl);
       products.forEach((p, idx) => {
-        const id = catKey + '-' + franchise.replace(/\s+/g,'_') + '-' + idx;
+        const id = catKey + '-' + franchise.replace(/[\s'/]/g,'_') + '-' + idx;
         window._products[id] = {...p, id};
         const card = document.createElement('div');
         card.className = 'product-card';
@@ -590,33 +805,30 @@ function switchTab(key, btn) {
   document.getElementById('cat-' + key).classList.add('active');
 }
 
-// ══════════════════════════════════════════════
-// CART LOGIC
-// ══════════════════════════════════════════════
+// ══════════════════════════════════════════
+// CART
+// ══════════════════════════════════════════
 function changeQty(id, delta) {
   const p = window._products[id];
-  if (!cart[id]) cart[id] = {qty: 0, ...p};
+  if (!cart[id]) cart[id] = {qty:0,...p};
   cart[id].qty = Math.max(0, cart[id].qty + delta);
   if (cart[id].qty === 0) delete cart[id];
-  const el = document.getElementById('qty-' + id);
+  const el = document.getElementById('qty-'+id);
   if (el) el.textContent = cart[id] ? cart[id].qty : 0;
   updateCartCount();
   if (document.getElementById('cartDrawer').classList.contains('open')) renderDrawer();
 }
-
 function updateCartCount() {
-  const total = Object.values(cart).reduce((s, i) => s + i.qty, 0);
+  const total = Object.values(cart).reduce((s,i) => s+i.qty, 0);
   document.getElementById('cartCount').textContent = total;
 }
-
 function removeItem(id) {
   delete cart[id];
-  const el = document.getElementById('qty-' + id);
+  const el = document.getElementById('qty-'+id);
   if (el) el.textContent = '0';
   updateCartCount();
   renderDrawer();
 }
-
 function openCart() {
   document.getElementById('overlay').classList.add('open');
   document.getElementById('cartDrawer').classList.add('open');
@@ -627,81 +839,110 @@ function closeCart() {
   document.getElementById('cartDrawer').classList.remove('open');
 }
 
+// ══════════════════════════════════════════
+// RENDER DRAWER
+// ══════════════════════════════════════════
 function renderDrawer() {
   const body = document.getElementById('drawerBody');
   const items = Object.entries(cart);
   body.innerHTML = '';
-
   if (items.length === 0) {
-    body.innerHTML = '<div class="empty-cart"><div class="empty-cart-icon">🛒</div>No items yet.<br>Browse the catalog and tap + to add items.</div>';
+    body.innerHTML = '<div class="empty-cart"><div class="empty-cart-icon">🛒</div><p>No items yet.<br>Browse the catalog and tap + to add.</p></div>';
     return;
   }
 
-  // Items list
-  const itemsSection = document.createElement('div');
-  itemsSection.className = 'cart-items-section';
-  const subtotal = Object.values(cart).reduce((s, i) => s + i.price * i.qty, 0);
+  // Cart items
+  const cartSec = document.createElement('div');
+  cartSec.className = 'cart-items-section';
   items.forEach(([id, item]) => {
-    const div = document.createElement('div');
-    div.className = 'cart-item';
-    div.innerHTML = `
+    const d = document.createElement('div');
+    d.className = 'cart-item';
+    d.innerHTML = `
       <div style="flex:1">
         <div class="ci-name">${item.name}</div>
         <div class="ci-sub">${item.pack} × ${item.qty}</div>
-        <span class="ci-remove" onclick="removeItem('${id}')">Remove</span>
+        <button class="ci-remove" onclick="removeItem('${id}')">Remove</button>
       </div>
       <div class="ci-price">${fmt(item.price * item.qty)}</div>`;
-    itemsSection.appendChild(div);
+    cartSec.appendChild(d);
   });
-  const subtotalRow = document.createElement('div');
-  subtotalRow.style.cssText = 'display:flex;justify-content:space-between;padding:10px 0 0;font-size:13px;font-weight:600;border-top:1px solid var(--border);margin-top:6px';
-  subtotalRow.innerHTML = `<span>Subtotal (seller will confirm final)</span><span style="color:var(--accent)">${fmt(subtotal)}</span>`;
-  itemsSection.appendChild(subtotalRow);
-  body.appendChild(itemsSection);
+  const subRow = document.createElement('div');
+  subRow.className = 'subtotal-row';
+  subRow.innerHTML = `<span>Subtotal</span><span>${fmt(getSubtotal())}</span>`;
+  cartSec.appendChild(subRow);
+  body.appendChild(cartSec);
 
   // Checkout form
   const form = document.createElement('div');
   form.className = 'checkout-form';
-  form.id = 'successScreen'; // will be toggled on submit
-  form.id = '';
-
   form.innerHTML = `
     <div id="checkoutFormInner">
       <div class="section-title">Your details</div>
       <div class="form-group"><label>Full name *</label><input type="text" id="fname" placeholder="Juan dela Cruz"></div>
       <div class="form-row">
         <div class="form-group"><label>Mobile *</label><input type="tel" id="fmobile" placeholder="09XX XXX XXXX"></div>
-        <div class="form-group"><label>FB / Messenger <span class="optional-tag">optional</span></label><input type="text" id="ffb" placeholder="@name"></div>
+        <div class="form-group"><label>FB / Messenger <span class="optional-tag">optional</span></label><input type="text" id="ffb" placeholder="@yourname"></div>
       </div>
       <div class="form-group"><label>Email <span class="optional-tag">optional</span></label><input type="email" id="femail" placeholder="you@email.com"></div>
 
       <div class="section-title">Delivery</div>
-      <div class="form-group"><label>Method *</label>
+      <div class="form-group">
+        <label>Method *</label>
         <div class="method-pills">
           <button class="method-pill ${selectedMethod==='delivery'?'selected':''}" onclick="selectMethod(this,'delivery')">🛵 Delivery</button>
           <button class="method-pill ${selectedMethod==='pickup'?'selected':''}" onclick="selectMethod(this,'pickup')">🏪 Pickup</button>
         </div>
       </div>
-      <div id="deliveryFields" style="display:${selectedMethod==='delivery'?'block':'none'}">
-        <div class="form-group"><label>Full address *</label><input type="text" id="faddress" placeholder="Street, Barangay, City" value="${document.getElementById('faddress') ? document.getElementById('faddress').value : ''}"></div>
+
+      <div id="deliveryRegionWrap" style="display:${selectedMethod==='delivery'?'block':'none'}">
+        <div class="form-group">
+          <label>Delivery Region *</label>
+          <select id="fregion" onchange="selectRegion(this.value)">
+            <option value="">Select region...</option>
+            <option value="luzon"    ${selectedRegion==='luzon'?'selected':''}>Luzon — ₱150</option>
+            <option value="visayas"  ${selectedRegion==='visayas'?'selected':''}>Visayas — ₱180</option>
+            <option value="mindanao" ${selectedRegion==='mindanao'?'selected':''}>Mindanao — ₱200</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Full address *</label><input type="text" id="faddress" placeholder="Street, Barangay, City, Province"></div>
       </div>
-      <div class="form-group"><label>Notes / special instructions <span class="optional-tag">optional</span></label><textarea id="fnotes" rows="2" placeholder="Anything we should know?"></textarea></div>
+
+      <div id="pickupNote" style="display:${selectedMethod==='pickup'?'block':'none'}">
+        <div class="pickup-location-note">
+          <div class="pin-icon">📍</div>
+          <div>
+            <div class="pln-label">Pickup Location</div>
+            <div class="pln-value">Paragon Plaza condo lobby</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="shippingBox" class="shipping-box" style="display:${selectedMethod?'block':'none'}">
+        <div class="shipping-row"><span class="label">Subtotal</span><span class="value" id="boxSubtotal">${fmt(getSubtotal())}</span></div>
+        <div class="shipping-row"><span class="label">Shipping fee</span><span class="value" id="boxShipping">${selectedMethod==='pickup'?'₱0 (Pickup)': selectedRegion ? fmt(shippingRates[selectedRegion].fee) : '—'}</span></div>
+        <div class="shipping-divider"></div>
+        <div class="total-row">
+          <span class="t-label">Est. Total</span>
+          <div>
+            <div class="t-value" id="boxTotal">${selectedMethod==='pickup'? fmt(getSubtotal()) : (selectedRegion ? fmt(getTotal()) : fmt(getSubtotal()) + ' + shipping')}</div>
+          </div>
+        </div>
+        <div class="total-disclaimer">Note: Shipping fees are estimates only and are subject to change prior to final confirmation.</div>
+      </div>
+
+      <div class="form-group" style="margin-top:14px"><label>Notes / special instructions <span class="optional-tag">optional</span></label><textarea id="fnotes" rows="2" placeholder="Anything we should know?"></textarea></div>
 
       <div class="section-title">Payment preference</div>
       <div class="pay-pills">
-        <button class="pay-pill ${selectedPayment==='Cash'?'selected':''}" onclick="selectPayment(this,'Cash')">Cash</button>
-        <button class="pay-pill ${selectedPayment==='GCash'?'selected':''}" onclick="selectPayment(this,'GCash')">GCash</button>
-        <button class="pay-pill ${selectedPayment==='BPI'?'selected':''}" onclick="selectPayment(this,'BPI')">BPI</button>
-        <button class="pay-pill ${selectedPayment==='MariBank'?'selected':''}" onclick="selectPayment(this,'MariBank')">MariBank</button>
-        <button class="pay-pill ${selectedPayment==='Maya'?'selected':''}" onclick="selectPayment(this,'Maya')">Maya</button>
+        ${['Cash','GCash','BPI','MariBank','Maya'].map(p=>`<button class="pay-pill ${selectedPayment===p?'selected':''}" onclick="selectPayment(this,'${p}')">${p}</button>`).join('')}
       </div>
       <div class="payment-info-box ${['GCash','BPI','MariBank','Maya'].includes(selectedPayment)?'show':''}" id="paymentInfoBox">
         <div class="pay-acct" id="payAcct"></div>
         <div class="pay-detail" id="payDetail"></div>
       </div>
 
-      <div class="order-note" style="margin-top:14px">
-        ✉️ After submitting, send your order request to Yam via Messenger or SMS. You will receive the invoice and shipping fee confirmation before payment.
+      <div class="order-note">
+        ✉️ After submitting, send your order to Yam via Messenger, WhatsApp, or SMS. She will reply with your invoice and confirmed shipping fee before payment.
       </div>
       <div class="check-row">
         <input type="checkbox" id="fconfirm">
@@ -709,44 +950,66 @@ function renderDrawer() {
       </div>
       <button class="submit-btn" onclick="submitOrder()">Submit Order Request</button>
     </div>
-
-    <div id="successScreen" style="display:none">
-      <!-- rendered by renderSuccess() -->
-    </div>
-  `;
+    <div id="successScreen" style="display:none"></div>`;
   body.appendChild(form);
 
-  // Restore payment info if selected
-  if (selectedPayment && selectedPayment !== 'Cash') {
-    setTimeout(() => showPaymentInfo(selectedPayment), 0);
+  if (selectedPayment && selectedPayment !== 'Cash') setTimeout(()=>showPaymentInfo(selectedPayment), 0);
+}
+
+// ══════════════════════════════════════════
+// DELIVERY & PAYMENT LOGIC
+// ══════════════════════════════════════════
+function selectMethod(btn, val) {
+  selectedMethod = val;
+  if (val === 'pickup') selectedRegion = 'pickup';
+  else if (selectedRegion === 'pickup') selectedRegion = '';
+  document.querySelectorAll('.method-pill').forEach(p => p.classList.remove('selected'));
+  btn.classList.add('selected');
+  const drw = document.getElementById('deliveryRegionWrap');
+  const pku = document.getElementById('pickupNote');
+  const shb = document.getElementById('shippingBox');
+  if (drw) drw.style.display = val === 'delivery' ? 'block' : 'none';
+  if (pku) pku.style.display = val === 'pickup' ? 'block' : 'none';
+  if (shb) shb.style.display = 'block';
+  updateShippingBox();
+}
+
+function selectRegion(val) {
+  selectedRegion = val;
+  updateShippingBox();
+}
+
+function updateShippingBox() {
+  const sub = document.getElementById('boxSubtotal');
+  const ship = document.getElementById('boxShipping');
+  const tot = document.getElementById('boxTotal');
+  if (!sub) return;
+  sub.textContent = fmt(getSubtotal());
+  const fee = getShippingFee();
+  if (selectedMethod === 'pickup') {
+    ship.textContent = '₱0 (Pickup)';
+    tot.textContent = fmt(getSubtotal());
+  } else if (fee !== null) {
+    ship.textContent = fmt(fee);
+    tot.textContent = fmt(getTotal());
+  } else {
+    ship.textContent = '—';
+    tot.textContent = fmt(getSubtotal()) + ' + shipping';
   }
 }
 
-// ══════════════════════════════════════════════
-// DELIVERY & PAYMENT
-// ══════════════════════════════════════════════
-function selectMethod(btn, val) {
-  selectedMethod = val;
-  document.querySelectorAll('.method-pill').forEach(p => p.classList.remove('selected'));
-  btn.classList.add('selected');
-  const df = document.getElementById('deliveryFields');
-  if (df) df.style.display = val === 'delivery' ? 'block' : 'none';
-}
-
 const paymentDetails = {
-  GCash:    {acct:'GCash — Yam Venturina', detail:'Number: 0961-507-8790\nSend screenshot of payment via Messenger.'},
-  BPI:      {acct:'BPI — Yam Venturina', detail:'Account: 0616889632\nSend screenshot of payment via Messenger.'},
-  MariBank: {acct:'MariBank — YAM INRI VENTURINA', detail:'Account: 1726-5006-997\nSend screenshot of payment via Messenger.'},
-  Maya:     {acct:'Maya — Yam Venturina', detail:'Number: 0961-507-8790 (@yaminri03)\nSend screenshot of payment via Messenger.'},
+  GCash:    {acct:'GCash — Yam Venturina', detail:'Number: 0961-507-8790\nSend screenshot of payment via Messenger after transfer.'},
+  BPI:      {acct:'BPI — Yam Venturina', detail:'Account: 0616889632\nSend screenshot of payment via Messenger after transfer.'},
+  MariBank: {acct:'MariBank — YAM INRI VENTURINA', detail:'Account: 1726-5006-997\nSend screenshot of payment via Messenger after transfer.'},
+  Maya:     {acct:'Maya — Yam Venturina', detail:'Number: 0961-507-8790 (@yaminri03)\nSend screenshot of payment via Messenger after transfer.'},
 };
-
 function selectPayment(btn, val) {
   selectedPayment = val;
   document.querySelectorAll('.pay-pill').forEach(p => p.classList.remove('selected'));
   btn.classList.add('selected');
   showPaymentInfo(val);
 }
-
 function showPaymentInfo(val) {
   const box = document.getElementById('paymentInfoBox');
   if (!box) return;
@@ -757,83 +1020,93 @@ function showPaymentInfo(val) {
   box.classList.add('show');
 }
 
-// ══════════════════════════════════════════════
+// ══════════════════════════════════════════
 // SUBMIT
-// ══════════════════════════════════════════════
+// ══════════════════════════════════════════
 function submitOrder() {
-  const name    = (document.getElementById('fname')?.value||'').trim();
-  const mobile  = (document.getElementById('fmobile')?.value||'').trim();
-  const fb      = (document.getElementById('ffb')?.value||'').trim();
-  const email   = (document.getElementById('femail')?.value||'').trim();
-  const method  = selectedMethod;
-  const address = (document.getElementById('faddress')?.value||'').trim();
-  const notes   = (document.getElementById('fnotes')?.value||'').trim();
-  const payment = selectedPayment;
+  const name     = (document.getElementById('fname')?.value||'').trim();
+  const mobile   = (document.getElementById('fmobile')?.value||'').trim();
+  const fb       = (document.getElementById('ffb')?.value||'').trim();
+  const email    = (document.getElementById('femail')?.value||'').trim();
+  const method   = selectedMethod;
+  const address  = (document.getElementById('faddress')?.value||'').trim();
+  const notes    = (document.getElementById('fnotes')?.value||'').trim();
+  const payment  = selectedPayment;
   const confirmed = document.getElementById('fconfirm')?.checked;
 
   if (!name)    { alert('Please enter your full name.'); return; }
   if (!mobile)  { alert('Please enter your mobile number.'); return; }
-  if (!method)  { alert('Please select a delivery method.'); return; }
+  if (!method)  { alert('Please select a delivery method (Delivery or Pickup).'); return; }
+  if (method === 'delivery' && !selectedRegion) { alert('Please select your delivery region.'); return; }
   if (method === 'delivery' && !address) { alert('Please enter your delivery address.'); return; }
   if (!payment) { alert('Please select a payment method.'); return; }
-  if (!confirmed){ alert('Please check the confirmation box.'); return; }
+  if (!confirmed) { alert('Please check the confirmation box.'); return; }
 
   const orderItems = Object.values(cart).map(i => ({name:i.name, pack:i.pack, qty:i.qty, price:i.price}));
   const subtotal = orderItems.reduce((s,i) => s + i.price * i.qty, 0);
+  const shippingFee = getShippingFee() ?? 0;
+  const total = subtotal + shippingFee;
+  const regionLabel = method === 'pickup' ? 'Pickup' : (shippingRates[selectedRegion]?.label || selectedRegion);
+  const locationDisplay = method === 'pickup' ? 'Paragon Plaza condo lobby' : address;
+
   const order = {
     id: 'YV-' + Date.now().toString(36).toUpperCase(),
-    date: now(),
-    name, mobile, fb, email, method, address, notes, payment,
-    items: orderItems, subtotal
+    date: now(), name, mobile, fb, email, method,
+    region: regionLabel, address: locationDisplay,
+    notes, payment, items: orderItems, subtotal, shippingFee, total
   };
   orders.unshift(order);
   saveOrders();
   cart = {};
   updateCartCount();
-  // Reset qty displays
   document.querySelectorAll('.qty-display').forEach(el => el.textContent = '0');
-
   document.getElementById('checkoutFormInner').style.display = 'none';
   renderSuccess(order);
 }
 
-// ══════════════════════════════════════════════
-// SUCCESS + ORDER SUMMARY
-// ══════════════════════════════════════════════
+// ══════════════════════════════════════════
+// BUILD ORDER TEXT
+// ══════════════════════════════════════════
 function buildOrderText(order) {
   const lines = [
-    '📦 ORDER REQUEST',
-    '─────────────────',
-    `📋 ID: ${order.id}`,
+    '📦 ORDER REQUEST — Yam Venturina',
+    '━━━━━━━━━━━━━━━━━━━━━━━━',
+    `🆔 Order ID: ${order.id}`,
     `📅 Date: ${order.date}`,
     '',
     '👤 CUSTOMER',
-    `Name: ${order.name}`,
-    `Mobile: ${order.mobile}`,
-    order.fb    ? `Messenger: ${order.fb}` : '',
-    order.email ? `Email: ${order.email}` : '',
+    `  Name: ${order.name}`,
+    `  Mobile: ${order.mobile}`,
+    order.fb    ? `  Messenger: ${order.fb}` : '',
+    order.email ? `  Email: ${order.email}` : '',
     '',
-    '🛍️ ITEMS',
-    ...order.items.map(i => `• ${i.name} (${i.pack}) × ${i.qty}`),
+    '🛍️ ITEMS ORDERED',
+    ...order.items.map(i => `  • ${i.name} (${i.pack}) × ${i.qty} = ₱${(i.price*i.qty).toLocaleString()}`),
     '',
-    `Subtotal: ₱${order.subtotal.toLocaleString()}`,
-    '(Shipping fee to be confirmed by seller)',
+    `  Subtotal:      ₱${order.subtotal.toLocaleString()}`,
+    `  Shipping fee:  ₱${order.shippingFee.toLocaleString()} (${order.region})`,
+    `  EST. TOTAL:    ₱${order.total.toLocaleString()}`,
+    '',
+    '  ⚠️ Shipping fees are estimates only and subject to change prior to final confirmation.',
     '',
     '🚚 DELIVERY',
-    `Method: ${order.method === 'delivery' ? 'Delivery' : 'Pickup'}`,
-    order.address ? `Address: ${order.address}` : '',
-    order.notes   ? `Notes: ${order.notes}` : '',
+    `  Method: ${order.method === 'delivery' ? 'Delivery' : 'Pickup'}`,
+    `  ${order.method === 'pickup' ? 'Pickup Location' : 'Address'}: ${order.address}`,
+    order.notes ? `  Notes: ${order.notes}` : '',
     '',
     '💳 PAYMENT',
-    `Preferred: ${order.payment}`,
+    `  Preferred: ${order.payment}`,
     '',
-    '─────────────────',
+    '━━━━━━━━━━━━━━━━━━━━━━━━',
     'Sent via Yam Venturina Order Form',
     '#IchooseJC',
   ].filter(l => l !== undefined);
   return lines.join('\n');
 }
 
+// ══════════════════════════════════════════
+// RENDER SUCCESS
+// ══════════════════════════════════════════
 function renderSuccess(order) {
   const box = document.getElementById('successScreen');
   const text = buildOrderText(order);
@@ -843,43 +1116,47 @@ function renderSuccess(order) {
     <div class="success-wrap">
       <div class="success-top">
         <div class="success-icon">✓</div>
-        <h2>Order Request Sent!</h2>
-        <p>Hi <strong>${order.name}</strong>, your order is noted!<br>
-        Send this to Yam via Messenger or SMS to confirm.<br>
-        She will reply with the invoice + shipping fee.</p>
+        <h2>Order Submitted!</h2>
+        <p>Hi <strong>${order.name}</strong>! Your order has been noted.<br>
+        Please send it to Yam via Messenger, WhatsApp, or SMS — she'll reply with your invoice and confirmed shipping fee.</p>
       </div>
 
       <div class="order-summary-box">
-        <div class="os-title">Order Summary — ${order.id}</div>
+        <div class="os-title">📋 Order Summary — ${order.id}</div>
         <div class="os-row"><span class="os-label">Date</span><span class="os-value">${order.date}</span></div>
         <div class="os-row"><span class="os-label">Name</span><span class="os-value">${order.name}</span></div>
         <div class="os-row"><span class="os-label">Mobile</span><span class="os-value">${order.mobile}</span></div>
         ${order.fb ? `<div class="os-row"><span class="os-label">Messenger</span><span class="os-value">${order.fb}</span></div>` : ''}
         <div class="os-row" style="align-items:flex-start">
           <span class="os-label">Items</span>
-          <span class="os-value">
-            <div class="os-items">
-              ${order.items.map(i=>`<div class="os-item-row">${i.name} × ${i.qty} <span>${fmt(i.price * i.qty)}</span></div>`).join('')}
-            </div>
+          <span class="os-value" style="max-width:70%">
+            ${order.items.map(i=>`<div class="os-item-row"><b>${i.name} ×${i.qty}</b><span>${fmt(i.price*i.qty)}</span></div>`).join('')}
           </span>
         </div>
-        <div class="os-row"><span class="os-label">Subtotal</span><span class="os-value" style="color:var(--accent);font-weight:600">${fmt(order.subtotal)}</span></div>
-        <div class="os-row"><span class="os-label">Shipping</span><span class="os-value" style="color:var(--muted)">To be confirmed by seller</span></div>
+        <div class="os-row"><span class="os-label">Subtotal</span><span class="os-value">${fmt(order.subtotal)}</span></div>
+        <div class="os-row"><span class="os-label">Shipping</span><span class="os-value">${fmt(order.shippingFee)} <span style="color:var(--g200);font-weight:400">(${order.region})</span></span></div>
+        <div class="os-total-row"><span class="os-total-label">Est. Total</span><span class="os-total-value">${fmt(order.total)}</span></div>
+        <div style="font-size:10px;color:var(--g200);margin-top:6px;font-style:italic">Shipping fees are estimates only and subject to change prior to final confirmation.</div>
+        <div style="height:8px"></div>
         <div class="os-row"><span class="os-label">Method</span><span class="os-value">${order.method === 'delivery' ? '🛵 Delivery' : '🏪 Pickup'}</span></div>
-        ${order.address ? `<div class="os-row"><span class="os-label">Address</span><span class="os-value">${order.address}</span></div>` : ''}
+        <div class="os-row"><span class="os-label">${order.method === 'pickup' ? 'Pickup at' : 'Address'}</span><span class="os-value">${order.address}</span></div>
         <div class="os-row"><span class="os-label">Payment</span><span class="os-value">${order.payment}</span></div>
+        ${order.notes ? `<div class="os-row"><span class="os-label">Notes</span><span class="os-value">${order.notes}</span></div>` : ''}
       </div>
 
       <div class="send-section">
-        <div class="send-title">Send your order to Yam</div>
-        <button class="send-btn copy" onclick="copyOrder('${order.id}', this)">
+        <div class="send-title">📤 Send your order to Yam</div>
+        <button class="send-btn copy" id="copyBtn-${order.id}" onclick="copyOrder('${order.id}', this)">
           📋 Copy Order Text
         </button>
-        <button class="send-btn messenger" onclick="openMessenger('${encodedText}')">
-          💬 Open Messenger
+        <button class="send-btn messenger" onclick="window.open('https://www.facebook.com/profile.php?id=61582492107190','_blank')">
+          💬 Message on Facebook
         </button>
-        <button class="send-btn sms" onclick="openSMS('${encodedText}')">
-          📱 Open SMS / Text
+        <button class="send-btn whatsapp" onclick="window.open('https://wa.me/639615078790?text=${encodedText}','_blank')">
+          💚 Send via WhatsApp
+        </button>
+        <button class="send-btn sms" onclick="window.open('sms:+639615078790?body=${encodedText}','_blank')">
+          📱 Send via SMS
         </button>
       </div>
 
@@ -887,74 +1164,63 @@ function renderSuccess(order) {
     </div>`;
 }
 
-let orderTexts = {};
 function copyOrder(orderId, btn) {
   const order = orders.find(o => o.id === orderId);
   if (!order) return;
   const text = buildOrderText(order);
   navigator.clipboard.writeText(text).then(() => {
-    btn.textContent = '✓ Copied!';
-    setTimeout(() => { btn.innerHTML = '📋 Copy Order Text'; }, 2000);
+    btn.innerHTML = '✓ Copied to clipboard!';
+    setTimeout(() => { btn.innerHTML = '📋 Copy Order Text'; }, 2200);
   }).catch(() => {
-    // Fallback
     const ta = document.createElement('textarea');
-    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    ta.value = text; ta.style.cssText = 'position:fixed;opacity:0;top:0;left:0';
     document.body.appendChild(ta); ta.select(); document.execCommand('copy');
     document.body.removeChild(ta);
-    btn.textContent = '✓ Copied!';
-    setTimeout(() => { btn.innerHTML = '📋 Copy Order Text'; }, 2000);
+    btn.innerHTML = '✓ Copied!';
+    setTimeout(() => { btn.innerHTML = '📋 Copy Order Text'; }, 2200);
   });
-}
-
-function openMessenger(encodedText) {
-  window.open('https://m.me/yam.venturina?text=' + encodedText, '_blank');
-}
-
-function openSMS(encodedText) {
-  window.open('sms:+639615078790?body=' + encodedText, '_blank');
 }
 
 function newOrder() {
   selectedMethod = '';
+  selectedRegion = '';
   selectedPayment = '';
   closeCart();
 }
 
-// ══════════════════════════════════════════════
-// ADMIN DASHBOARD
-// ══════════════════════════════════════════════
+// ══════════════════════════════════════════
+// ADMIN
+// ══════════════════════════════════════════
 function openAdmin() {
   document.getElementById('mainApp').classList.add('hidden');
   document.getElementById('adminPanel').classList.add('show');
   renderAdmin();
 }
-
 function closeAdmin() {
   document.getElementById('mainApp').classList.remove('hidden');
   document.getElementById('adminPanel').classList.remove('show');
 }
-
 function renderAdmin() {
-  // Stats
   const total = orders.length;
-  const delivery = orders.filter(o => o.method === 'delivery').length;
-  const pickup = orders.filter(o => o.method === 'pickup').length;
-  const totalSubtotal = orders.reduce((s,o) => s + (o.subtotal||0), 0);
-
+  const totalSub = orders.reduce((s,o)=>s+(o.subtotal||0),0);
+  const totalShip = orders.reduce((s,o)=>s+(o.shippingFee||0),0);
+  const delivery = orders.filter(o=>o.method==='delivery').length;
+  const pickup = orders.filter(o=>o.method==='pickup').length;
   document.getElementById('statsGrid').innerHTML = `
-    <div class="stat-box"><div class="s-label">Total orders</div><div class="s-val">${total}</div></div>
-    <div class="stat-box"><div class="s-label">Subtotal collected</div><div class="s-val" style="font-size:16px">${fmt(totalSubtotal)}</div><div class="s-sub">excl. shipping</div></div>
-    <div class="stat-box"><div class="s-label">For delivery</div><div class="s-val">${delivery}</div></div>
-    <div class="stat-box"><div class="s-label">For pickup</div><div class="s-val">${pickup}</div></div>
-  `;
+    <div class="stat-box"><div class="s-label">Total Orders</div><div class="s-val">${total}</div></div>
+    <div class="stat-box"><div class="s-label">Est. Total Value</div><div class="s-val" style="font-size:16px">${fmt(totalSub+totalShip)}</div><div class="s-sub">incl. est. shipping</div></div>
+    <div class="stat-box"><div class="s-label">For Delivery</div><div class="s-val">${delivery}</div></div>
+    <div class="stat-box"><div class="s-label">For Pickup</div><div class="s-val">${pickup}</div></div>`;
 
+  const lbl = document.getElementById('adminOrderLabel');
   const list = document.getElementById('adminOrderList');
   if (orders.length === 0) {
-    list.innerHTML = '<div class="empty-admin">No orders yet. They\'ll appear here once customers submit the form.</div>';
+    lbl.textContent = '';
+    list.innerHTML = '<div class="empty-admin">No orders yet. They\'ll appear here once customers submit.</div>';
     return;
   }
-
-  list.innerHTML = '<div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:8px">' + total + ' orders</div>';
+  lbl.textContent = total + (total === 1 ? ' order' : ' orders') + ' — most recent first';
+  list.innerHTML = '';
   orders.forEach((order, i) => {
     const card = document.createElement('div');
     card.className = 'order-card';
@@ -962,60 +1228,59 @@ function renderAdmin() {
       <div class="oc-head" onclick="toggleOC(${i})">
         <div>
           <div class="oc-name">${order.name}</div>
-          <div class="oc-meta">${order.date} · ${order.mobile}${order.fb ? ' · ' + order.fb : ''}</div>
+          <div class="oc-meta">${order.date} · ${order.mobile}${order.fb?' · '+order.fb:''}</div>
         </div>
-        <span class="oc-badge ${order.method}">${order.method === 'delivery' ? '🛵 Delivery' : '🏪 Pickup'}</span>
+        <span class="oc-badge ${order.method}">${order.method==='delivery'?'🛵 Delivery':'🏪 Pickup'}</span>
       </div>
       <div class="oc-body" id="oc-${i}">
         <div class="oc-section">
           <div class="oc-section-title">Items</div>
           <div class="oc-items-list">
-            ${order.items.map(it=>`<div class="oc-item"><b>${it.name}</b><span>×${it.qty} = ${fmt(it.price*it.qty)}</span></div>`).join('')}
+            ${order.items.map(it=>`<div class="oc-item"><b>${it.name} ×${it.qty}</b><span>${fmt(it.price*it.qty)}</span></div>`).join('')}
           </div>
-          <div style="font-size:13px;font-weight:600;margin-top:6px;padding-top:6px;border-top:1px solid var(--border);display:flex;justify-content:space-between">
-            <span>Subtotal</span><span style="color:var(--accent)">${fmt(order.subtotal)}</span>
+          <div class="oc-totals">
+            <div class="oc-totals-row"><span>Subtotal</span><span>${fmt(order.subtotal)}</span></div>
+            <div class="oc-totals-row"><span>Shipping (${order.region})</span><span>${fmt(order.shippingFee)}</span></div>
+            <div class="oc-totals-row grand"><span>Est. Total</span><span>${fmt(order.total)}</span></div>
           </div>
         </div>
         <div class="oc-section">
           <div class="oc-section-title">Delivery</div>
-          <div class="oc-line"><b>Method</b><span>${order.method === 'delivery' ? 'Delivery' : 'Pickup'}</span></div>
-          ${order.address ? `<div class="oc-line"><b>Address</b><span>${order.address}</span></div>` : ''}
-          ${order.notes   ? `<div class="oc-line"><b>Notes</b><span>${order.notes}</span></div>` : ''}
+          <div class="oc-line"><b>Method</b><span>${order.method==='delivery'?'Delivery':'Pickup'}</span></div>
+          <div class="oc-line"><b>${order.method==='pickup'?'Pickup at':'Address'}</b><span>${order.address}</span></div>
+          ${order.notes?`<div class="oc-line"><b>Notes</b><span>${order.notes}</span></div>`:''}
         </div>
         <div class="oc-section">
           <div class="oc-section-title">Payment</div>
           <div class="oc-line"><b>Preferred</b><span>${order.payment}</span></div>
         </div>
-        <button class="copy-order-btn" onclick="copyAdminOrder(${i}, this)">📋 Copy order text</button>
+        <button class="copy-order-btn" onclick="copyAdminOrder(${i},this)">📋 Copy order text</button>
       </div>`;
     list.appendChild(card);
   });
 }
 
 function toggleOC(i) {
-  const body = document.getElementById('oc-' + i);
-  body.classList.toggle('open');
+  document.getElementById('oc-'+i).classList.toggle('open');
 }
-
 function copyAdminOrder(i, btn) {
-  const order = orders[i];
-  const text = buildOrderText(order);
-  navigator.clipboard.writeText(text).then(() => {
-    btn.textContent = '✓ Copied!';
-    setTimeout(() => { btn.textContent = '📋 Copy order text'; }, 2000);
-  }).catch(() => {
-    const ta = document.createElement('textarea');
-    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
-    document.body.appendChild(ta); ta.select(); document.execCommand('copy');
+  const text = buildOrderText(orders[i]);
+  navigator.clipboard.writeText(text).then(()=>{
+    btn.textContent='✓ Copied!';
+    setTimeout(()=>{btn.textContent='📋 Copy order text';},2000);
+  }).catch(()=>{
+    const ta=document.createElement('textarea');
+    ta.value=text;ta.style.cssText='position:fixed;opacity:0;top:0';
+    document.body.appendChild(ta);ta.select();document.execCommand('copy');
     document.body.removeChild(ta);
-    btn.textContent = '✓ Copied!';
-    setTimeout(() => { btn.textContent = '📋 Copy order text'; }, 2000);
+    btn.textContent='✓ Copied!';
+    setTimeout(()=>{btn.textContent='📋 Copy order text';},2000);
   });
 }
 
-// ══════════════════════════════════════════════
+// ══════════════════════════════════════════
 // INIT
-// ══════════════════════════════════════════════
+// ══════════════════════════════════════════
 buildTabs();
 buildProducts();
 </script>
